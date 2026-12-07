@@ -21,6 +21,7 @@ from compas_cadwork.ifc_uuid import IfcUUID
 from compas_cadwork.materials.layer_stack import AnyLayerStack
 from compas_cadwork.materials.layer_stack import LayerStack
 from compas_cadwork.materials.material import Material
+from compas_cadwork.materials.material import get_exact_material_id
 from compas_cadwork.storey import Storey
 from compas_cadwork.utils.storage import IterableKeyValueStorage
 from compas_cadwork.utils.storage import KeyValueStorage
@@ -371,10 +372,10 @@ class Project:
     ) -> Material:
         # Name to Cadwork ID
         if name is not None:
-            cadwork_id = mc.get_material_id(name)
+            if create:
+                return Material.create(name, raise_on_duplicate=False)
+            cadwork_id = get_exact_material_id(name)
             if cadwork_id == 0:
-                if create:
-                    return Material.create(name, raise_on_duplicate=False)
                 raise ValueError(f"Could not find a Cadwork material with name {name!r}")
 
         # Cadwork ID to material

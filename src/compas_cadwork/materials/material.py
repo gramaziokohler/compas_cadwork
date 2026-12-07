@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from os import urandom
 from typing import TYPE_CHECKING
 from typing import Final
 
@@ -12,6 +13,28 @@ if TYPE_CHECKING:
 
 _MAX_MATERIAL_NAME_LENGTH = 30
 """Maximum number of characters for a material name."""
+
+
+def get_exact_material_id(name: str) -> MaterialId:
+    """Get material with exactly the provided name.
+
+    NOTE: If the exact name doesn't exist, Cadwork API returns the first material that matches the start of the name.
+    We create this helper to get only exact matches.
+
+    Parameters
+    ----------
+    name : str
+        Material name.
+
+    Returns
+    -------
+    MaterialId
+        Material ID, `0` for non-existing material.
+    """
+    material_id = mc.get_material_id(name)
+    if material_id != 0 and mc.get_name(material_id) == name:
+        return material_id
+    return 0
 
 
 def _ensure_name_is_valid(name: str) -> None:
@@ -31,24 +54,6 @@ def _ensure_name_is_valid(name: str) -> None:
         raise ValueError("Material name cannot be empty")
     if len(name) > _MAX_MATERIAL_NAME_LENGTH:
         raise ValueError(f"Material name cannot be longer than {_MAX_MATERIAL_NAME_LENGTH} characters")
-
-
-def _ensure_name_is_unused(name: str) -> None:
-    """Ensure material name is unused.
-
-    Parameters
-    ----------
-    name : str
-        Material name.
-
-    Raises
-    ------
-    ValueError
-        If material name is already in use.
-    """
-    material_id = mc.get_material_id(name)
-    if material_id != 0:
-        raise ValueError(f"Name is already in use in material #{material_id}")
 
 
 class Material:
@@ -78,9 +83,20 @@ class Material:
             If material name is empty, too long or already in use.
         """
         _ensure_name_is_valid(name)
-        if raise_on_duplicate:
-            _ensure_name_is_unused(name)
-        cadwork_id = mc.create_material(name)  # Cadwork returns the existing ID for existing material names
+
+        # Return existing material or raise on duplicate
+        cadwork_id = get_exact_material_id(name)
+        if cadwork_id != 0:
+            if raise_on_duplicate:
+                raise ValueError(f"Name is already in use in material #{cadwork_id}")
+            return cls(cadwork_id)
+
+        # Create new material
+        # NOTE: `mc.create_material()` also returns the first material that matches the start of the name.
+        # Thus, we do some trickery to avoid this behavior.
+        tmp_name = urandom(_MAX_MATERIAL_NAME_LENGTH // 2).hex()
+        cadwork_id = mc.create_material(tmp_name)
+        mc.set_name(cadwork_id, name)
         return cls(cadwork_id)
 
     def __init__(self, cadwork_id: MaterialId) -> None:
@@ -109,10 +125,17 @@ class Material:
     @name.setter
     def name(self, value: str) -> None:
         _ensure_name_is_valid(value)
+
+        # Ignore if value doesn't change
         if self.name == value:
-            # Nothing to change
             return
-        _ensure_name_is_unused(value)
+
+        # Raise on duplicate name
+        cadwork_id = get_exact_material_id(value)
+        if cadwork_id != 0:
+            raise ValueError(f"Name is already in use in material #{cadwork_id}")
+
+        # Call Cadwork API
         mc.set_name(self.id, value)
 
     @property

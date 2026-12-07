@@ -16,11 +16,14 @@ def test_creates_material(cadwork) -> None:
 
     # Duplicate name
     cadwork.mc.get_material_id.return_value = 300
+    cadwork.mc.get_name.return_value = "Paper"
     with pytest.raises(ValueError, match=r"Name is already in use in material #300"):
         Material.create("Paper")
     cadwork.mc.get_material_id.assert_called_once_with("Paper")
+    cadwork.mc.get_name.assert_called_once_with(300)
     cadwork.mc.create_material.assert_not_called()
     cadwork.mc.get_material_id.reset_mock()
+    cadwork.mc.get_name.reset_mock()
 
     # Unused name
     cadwork.mc.get_material_id.return_value = 0
@@ -28,7 +31,20 @@ def test_creates_material(cadwork) -> None:
     material = Material.create("Test Value")
     assert material.id == 123
     cadwork.mc.get_material_id.assert_called_once_with("Test Value")
-    cadwork.mc.create_material.assert_called_once_with("Test Value")
+    cadwork.mc.create_material.assert_called_once()
+    cadwork.mc.set_name.assert_called_once_with(123, "Test Value")
+
+
+def test_creates_material_when_longer_name_exists(cadwork) -> None:
+    cadwork.mc.get_material_id.return_value = 300
+    cadwork.mc.get_name.return_value = "Glaswolle"
+    cadwork.mc.create_material.return_value = 400
+    material = Material.create("Glas")
+    assert material.id == 400
+    cadwork.mc.get_material_id.assert_called_once_with("Glas")
+    cadwork.mc.get_name.assert_called_once_with(300)
+    cadwork.mc.create_material.assert_called_once()
+    cadwork.mc.set_name.assert_called_once_with(400, "Glas")
 
 
 def test_raises_on_deleted_material(cadwork) -> None:
@@ -67,6 +83,16 @@ def test_sets_name(cadwork) -> None:
     cadwork.mc.set_name.assert_not_called()
 
 
+def test_sets_name_when_longer_name_exists(cadwork) -> None:
+    cadwork.mc.get_material_id.return_value = 200
+    cadwork.mc.get_name.side_effect = lambda x: "Glaswolle" if x == 200 else "Holz"
+    material = Material(123)
+    material.name = "Glas"
+    cadwork.mc.get_material_id.assert_called_once_with("Glas")
+    cadwork.mc.get_name.assert_called_with(200)
+    cadwork.mc.set_name.assert_called_once_with(123, "Glas")
+
+
 def test_raises_on_set_empty_name(cadwork) -> None:
     material = Material(123)
     with pytest.raises(ValueError, match=r"Material name cannot be empty"):
@@ -83,10 +109,12 @@ def test_raises_on_set_long_name(cadwork) -> None:
 
 def test_raises_on_set_duplicate_name(cadwork) -> None:
     cadwork.mc.get_material_id.return_value = 200
+    cadwork.mc.get_name.side_effect = lambda x: "Glass" if x == 200 else "Wood"
     material = Material(123)
     with pytest.raises(ValueError, match=r"Name is already in use in material #200"):
         material.name = "Glass"
     cadwork.mc.get_material_id.assert_called_once_with("Glass")
+    cadwork.mc.get_name.assert_called_with(200)
     cadwork.mc.set_name.assert_not_called()
 
 

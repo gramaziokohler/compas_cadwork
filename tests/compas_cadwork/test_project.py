@@ -320,6 +320,16 @@ def test_gets_material_by_name(cadwork) -> None:
     assert material.id == 12345
 
 
+def test_raises_on_getting_material_by_name_when_longer_name_exists(cadwork) -> None:
+    project = Project()
+    cadwork.mc.get_material_id.return_value = 12345
+    cadwork.mc.get_name.return_value = "Holzfaser"
+    with pytest.raises(ValueError, match=r"Could not find a Cadwork material with name 'Holz'"):
+        _ = project.material(name="Holz")
+    cadwork.mc.get_material_id.assert_called_once_with("Holz")
+    cadwork.mc.get_name.assert_called_once_with(12345)
+
+
 def test_creates_material_by_name(cadwork) -> None:
     project = Project()
 
@@ -329,17 +339,32 @@ def test_creates_material_by_name(cadwork) -> None:
     material = project.material(name="Test Value", create=True)
     assert material.id == 1000
     cadwork.mc.get_material_id.assert_called_once_with("Test Value")
-    cadwork.mc.create_material.assert_called_once_with("Test Value")
+    cadwork.mc.create_material.assert_called_once()
+    cadwork.mc.set_name.assert_called_once_with(1000, "Test Value")
     cadwork.mc.get_material_id.reset_mock()
     cadwork.mc.create_material.reset_mock()
+    cadwork.mc.set_name.reset_mock()
 
     # With value
     cadwork.mc.get_material_id.return_value = 2000
-    cadwork.mc.create_material.return_value = 2000
+    cadwork.mc.get_name.return_value = "Existing Name"
     material = project.material(name="Existing Name", create=True)
     assert material.id == 2000
     cadwork.mc.get_material_id.assert_called_once_with("Existing Name")
     cadwork.mc.create_material.assert_not_called()
+
+
+def test_creates_material_by_name_when_longer_name_exists(cadwork) -> None:
+    project = Project()
+    cadwork.mc.get_material_id.return_value = 2000
+    cadwork.mc.get_name.return_value = "Holzfaser"
+    cadwork.mc.create_material.return_value = 3000
+    material = project.material(name="Holz", create=True)
+    assert material.id == 3000
+    cadwork.mc.get_material_id.assert_called_once_with("Holz")
+    cadwork.mc.get_name.assert_called_once_with(2000)
+    cadwork.mc.create_material.assert_called_once()
+    cadwork.mc.set_name.assert_called_once_with(3000, "Holz")
 
 
 def test_gets_materials(cadwork) -> None:
