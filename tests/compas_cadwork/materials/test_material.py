@@ -9,6 +9,11 @@ def test_creates_material(cadwork) -> None:
         Material.create("")
     cadwork.mc.get_material_id.assert_not_called()
 
+    # Long name
+    with pytest.raises(ValueError, match=r"Material name cannot be longer than 30 characters"):
+        Material.create("A" * 31)
+    cadwork.mc.get_material_id.assert_not_called()
+
     # Duplicate name
     cadwork.mc.get_material_id.return_value = 300
     with pytest.raises(ValueError, match=r"Name is already in use in material #300"):
@@ -66,6 +71,13 @@ def test_raises_on_set_empty_name(cadwork) -> None:
     material = Material(123)
     with pytest.raises(ValueError, match=r"Material name cannot be empty"):
         material.name = ""
+    cadwork.mc.set_name.assert_not_called()
+
+
+def test_raises_on_set_long_name(cadwork) -> None:
+    material = Material(123)
+    with pytest.raises(ValueError, match=r"Material name cannot be longer than 30 characters"):
+        material.name = "A" * 31
     cadwork.mc.set_name.assert_not_called()
 
 

@@ -10,6 +10,10 @@ if TYPE_CHECKING:
     from cadwork import MaterialId
 
 
+_MAX_MATERIAL_NAME_LENGTH = 30
+"""Maximum number of characters for a material name."""
+
+
 def _ensure_name_is_valid(name: str) -> None:
     """Ensure material name is valid.
 
@@ -21,10 +25,12 @@ def _ensure_name_is_valid(name: str) -> None:
     Raises
     ------
     ValueError
-        If material name is empty.
+        If material name is empty or too long.
     """
     if name == "":
         raise ValueError("Material name cannot be empty")
+    if len(name) > _MAX_MATERIAL_NAME_LENGTH:
+        raise ValueError(f"Material name cannot be longer than {_MAX_MATERIAL_NAME_LENGTH} characters")
 
 
 def _ensure_name_is_unused(name: str) -> None:
@@ -69,7 +75,7 @@ class Material:
         Raises
         ------
         ValueError
-            If material name is empty or already in use.
+            If material name is empty, too long or already in use.
         """
         _ensure_name_is_valid(name)
         if raise_on_duplicate:
