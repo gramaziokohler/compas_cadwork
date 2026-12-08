@@ -1,44 +1,25 @@
-[build-system]
-build-backend = "hatchling.build"
-requires = ["hatchling"]
-
-[dependency-groups]
-dev = [
-  "bump-my-version>=1.3.0",
-  "compas_invocations2[mkdocs]>=1.1.2",
-  "cwapi3d==33.378.0; python_version>='3.14'",
-  "cwapi3d==32.443.10; python_version>='3.12' and python_version<'3.14'",
-  "cwapi3d==30.693.0; python_version<'3.12'",
-  "invoke>=3.0.3",
-  "mkdocs-callouts>=1.16.1",
-  "pre-commit>=4.6.0",
-  "pytest>=9.0.3",
-  "pytest-cov>=7.1.0",
-  "griffe-warnings-deprecated>=1.1.1"
-]
-
 [project]
 authors = [
   { name = "Chen Kasirer", email = "kasirer@arch.ethz.ch" },
   { name = "Matthias Helmreich", email = "helmreich@arch.ethz.ch" },
   { name = "Gonzalo Casas", email = "casas@arch.ethz.ch" },
-  { name = "José Miguel Moreno", email = "morenolopez@arch.ethz.ch" }
+  { name = "José Miguel Moreno", email = "morenolopez@arch.ethz.ch" },
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Operating System :: Microsoft :: Windows",
-  "Topic :: Scientific/Engineering",
   "Programming Language :: Python",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
-  "Programming Language :: Python :: 3.14"
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering",
 ]
 dependencies = [
   "compas>=2",
   "compas_timber",
-  "typing-extensions>=4.15.0"
+  "typing-extensions>=4.15.0",
 ]
 description = "COMPAS package for integrating with cadwork."
 dynamic = ["version"]
@@ -52,6 +33,25 @@ Changelog = "https://github.com/gramaziokohler/compas_cadwork/blob/main/CHANGELO
 Homepage = "https://gramaziokohler.github.io/compas_cadwork/"
 Issues = "https://github.com/gramaziokohler/compas_cadwork/issues"
 Repository = "https://github.com/gramaziokohler/compas_cadwork"
+
+[dependency-groups]
+dev = [
+  "bump-my-version>=1.3.0",
+  "compas_invocations2[mkdocs]>=1.1.2",
+  "cwapi3d==30.693.0; python_version<'3.12'",
+  "cwapi3d==32.443.10; python_version>='3.12' and python_version<'3.14'",
+  "cwapi3d==33.378.0; python_version>='3.14'",
+  "griffe-warnings-deprecated>=1.1.1",
+  "invoke>=3.0.3",
+  "mkdocs-callouts>=1.16.1",
+  "pre-commit>=4.6.0",
+  "pytest>=9.0.3",
+  "pytest-cov>=7.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [tool.bumpversion]
 commit = true
@@ -98,14 +98,14 @@ addopts = [
   "--doctest-modules",
   "--doctest-glob=*.rst",
   "--tb=short",
-  "--import-mode=importlib"
+  "--import-mode=importlib",
 ]
 doctest_optionflags = [
   "NORMALIZE_WHITESPACE",
   "IGNORE_EXCEPTION_DETAIL",
   "ALLOW_UNICODE",
   "ALLOW_BYTES",
-  "NUMBER"
+  "NUMBER",
 ]
 minversion = "6.0"
 python_files = ["test_*.py"]
@@ -122,7 +122,23 @@ docstring-code-format = true
 docstring-code-line-length = "dynamic"
 
 [tool.ruff.lint]
-select = ["A", "B", "E", "ERA", "F", "FA100", "I", "ISC", "NPY", "Q", "RUF", "S110", "T10", "TID", "YTT"]
+select = [
+  "A",
+  "B",
+  "E",
+  "ERA",
+  "F",
+  "FA100",
+  "I",
+  "ISC",
+  "NPY",
+  "Q",
+  "RUF",
+  "S110",
+  "T10",
+  "TID",
+  "YTT",
+]
 
 [tool.ruff.lint.flake8-tidy-imports]
 ban-relative-imports = "all"
@@ -137,7 +153,7 @@ section-order = [
   "standard-library",
   "third-party",
   "first-party",
-  "local-folder"
+  "local-folder",
 ]
 
 [tool.ruff.lint.pycodestyle]
@@ -145,3 +161,9 @@ max-doc-length = 120
 
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"
+
+[tool.tombi.format.rules]
+indent-width = 2
+inline-table-brace-space-width = 1
+inline-table-comma-space-width = 1
+line-width = 120

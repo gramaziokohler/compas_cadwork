@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Raised error when setting a material name that exceeds 30 characters to comply with Cadwork API (#94).
 - Fixed `Project.material()` and `Material.create()` also matching similar-named materials (#94).
+- Switched TOML linter to Tombi (#96).
 
 ### Removed
 

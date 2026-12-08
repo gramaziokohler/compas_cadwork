@@ -16,13 +16,11 @@ repos:
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
 
-  - repo: https://github.com/macisamuele/language-formatters-pre-commit-hooks
-    rev: v2.16.0
+  - repo: https://github.com/tombi-toml/tombi-pre-commit
+    rev: v1.11.4
     hooks:
-      - id: pretty-format-toml
-        args: [--autofix, --indent, "2"]
-      - id: pretty-format-yaml
-        args: [--autofix, --preserve-quotes, --indent, "2", --offset, "2"]
+      - id: tombi-format
+        args: ["--offline"]
 
   - repo: https://github.com/hukkin/mdformat
     rev: 0.7.22

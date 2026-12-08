@@ -18,7 +18,7 @@ end_of_line = crlf
 indent_style = tab
 indent_size = 4
 
-[*.{yaml,yml}]
+[*.{toml,yaml,yml}]
 indent_size = 2
 
 [LICENSE]
