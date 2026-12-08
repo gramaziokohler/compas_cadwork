@@ -63,10 +63,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "soupsieve" },
-  { name = "typing-extensions" }
-]
+dependencies = [{ name = "soupsieve" }, { name = "typing-extensions" }]
 name = "beautifulsoup4"
 sdist = { url = "https://files.pythonhosted.org/packages/c3/b0/1c6a16426d389813b48d95e26898aff79abbde42ad353958ad95cc8c9b21/beautifulsoup4-4.14.3.tar.gz", hash = "sha256:6292b1c5186d356bba669ef9f7f051757099565ad9ada5dd630bd9de5fa7fb86", size = 627737, upload-time = "2025-11-30T15:08:26.084Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -114,9 +111,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "pycparser", marker = "implementation_name != 'PyPy'" }
-]
+dependencies = [{ name = "pycparser", marker = "implementation_name != 'PyPy'" }]
 name = "cffi"
 sdist = { url = "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz", hash = "sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be", size = 530807, upload-time = "2026-08-03T21:21:18.939Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -338,9 +333,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "colorama", marker = "sys_platform == 'win32'" }
-]
+dependencies = [{ name = "colorama", marker = "sys_platform == 'win32'" }]
 name = "click"
 sdist = { url = "https://files.pythonhosted.org/packages/bb/63/f9e1ea081ce35720d8b92acde70daaedace594dc93b693c869e0d5910718/click-8.3.3.tar.gz", hash = "sha256:398329ad4837b2ff7cbe1dd166a4c0f8900c3ca3a218de04466f38f6497f18a2", size = 328061, upload-time = "2026-04-22T15:11:27.506Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -350,9 +343,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "cffi" }
-]
+dependencies = [{ name = "cffi" }]
 name = "clr-loader"
 sdist = { url = "https://files.pythonhosted.org/packages/e4/46/7eea92b6aa2d68af78e049cbecec5f757f1aad44ecdecdc16bbad7eead51/clr_loader-0.3.1.tar.gz", hash = "sha256:2e073e9aaf49d1ae2f56ecba27987ad5fb68be4bcd9dd34a5bed8f0e4e128366", size = 86805, upload-time = "2026-04-18T17:49:44.287Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -390,11 +381,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "compas" },
-  { name = "compas-timber" },
-  { name = "typing-extensions" }
-]
+dependencies = [{ name = "compas" }, { name = "compas-timber" }, { name = "typing-extensions" }]
 name = "compas-cadwork"
 source = { editable = "." }
 
@@ -436,11 +423,7 @@ dev = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "pythonnet" },
-  { name = "semver" },
-  { name = "tomlkit" }
-]
+dependencies = [{ name = "pythonnet" }, { name = "semver" }, { name = "tomlkit" }]
 name = "compas-invocations2"
 sdist = { url = "https://files.pythonhosted.org/packages/0f/51/e86a021a62a6358ab3f58678f3f0b5addfd2a917b582bbff644ab4ac7442/compas_invocations2-1.2.0.tar.gz", hash = "sha256:329c07fba4838f1e300cd090623b24ec35b61994db03622f84b90e5b389d3071", size = 15054, upload-time = "2026-08-03T15:39:24.153Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -470,10 +453,7 @@ mkdocs = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "compas" },
-  { name = "shapely" }
-]
+dependencies = [{ name = "compas" }, { name = "shapely" }]
 name = "compas-model"
 sdist = { url = "https://files.pythonhosted.org/packages/84/44/6926304a3c0e87a78766203dc5574a877f9aab77a7a8fdd48f8b6c155186/compas_model-0.4.4.tar.gz", hash = "sha256:79cbd92b36709c6a2ef1162f2071dff015d922af0d003433fb7c0491eed8a447", size = 31579, upload-time = "2024-06-13T11:43:04.677Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -483,11 +463,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "compas" },
-  { name = "compas-model" },
-  { name = "rtree" }
-]
+dependencies = [{ name = "compas" }, { name = "compas-model" }, { name = "rtree" }]
 name = "compas-timber"
 sdist = { url = "https://files.pythonhosted.org/packages/7c/ec/61c6b17c84cd8de23f11ef7e2ac765868ddc3abc5e583d8c9ce0a47afef0/compas_timber-1.0.6.tar.gz", hash = "sha256:6e2222d7a0e7ff0cb83a8f9932e4fd6333217758cd5c127644c25c5a5d93f3fe", size = 206920, upload-time = "2026-05-12T12:10:53.64Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -595,9 +571,7 @@ wheels = [
 ]
 
 [package.optional-dependencies]
-toml = [
-  { name = "tomli", marker = "python_full_version <= '3.11'" }
-]
+toml = [{ name = "tomli", marker = "python_full_version <= '3.11'" }]
 
 [[package]]
 name = "csscompressor"
@@ -607,10 +581,7 @@ version = "0.9.5"
 
 [[package]]
 name = "cwapi3d"
-resolution-markers = [
-  "python_full_version == '3.11.*'",
-  "python_full_version < '3.11'"
-]
+resolution-markers = ["python_full_version == '3.11.*'", "python_full_version < '3.11'"]
 sdist = { url = "https://files.pythonhosted.org/packages/eb/92/6c1078c02d734ba4db2c9897b3447a88dd6daca5291ba59b1bbda575f7ef/cwapi3d-30.693.0.tar.gz", hash = "sha256:f15cd718cb758f3032d45ac76e491c51b9f04bf6eb0e81734a3cc3d8853a9306", size = 44391, upload-time = "2025-02-27T14:36:54.056Z" }
 source = { registry = "https://pypi.org/simple" }
 version = "30.693.0"
@@ -620,9 +591,7 @@ wheels = [
 
 [[package]]
 name = "cwapi3d"
-resolution-markers = [
-  "python_full_version >= '3.12' and python_full_version < '3.14'"
-]
+resolution-markers = ["python_full_version >= '3.12' and python_full_version < '3.14'"]
 sdist = { url = "https://files.pythonhosted.org/packages/a9/75/bc2fcdd5d6d53dbcdc3dde5706b6f93e5afc17f1c3a5eda432343298e052/cwapi3d-32.443.10.tar.gz", hash = "sha256:8ab1ae640be39b3abbacfef29ba15f016717ab6cdba52aff1f4cbfe3c13c4267", size = 71970, upload-time = "2026-05-01T13:13:39.841Z" }
 source = { registry = "https://pypi.org/simple" }
 version = "32.443.10"
@@ -632,9 +601,7 @@ wheels = [
 
 [[package]]
 name = "cwapi3d"
-resolution-markers = [
-  "python_full_version >= '3.14'"
-]
+resolution-markers = ["python_full_version >= '3.14'"]
 sdist = { url = "https://files.pythonhosted.org/packages/aa/34/42d33ffeb5d9fd471b49c10af112e104852febebeea2ebac28397fe78cdd/cwapi3d-33.378.0.tar.gz", hash = "sha256:d38c974d10bdbda50309664daa591309164c1bfd34bb8ba1060e4270aa9fef83", size = 75163, upload-time = "2026-10-07T09:01:03.91Z" }
 source = { registry = "https://pypi.org/simple" }
 version = "33.378.0"
@@ -661,9 +628,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "typing-extensions", marker = "python_full_version < '3.11'" }
-]
+dependencies = [{ name = "typing-extensions", marker = "python_full_version < '3.11'" }]
 name = "exceptiongroup"
 sdist = { url = "https://files.pythonhosted.org/packages/50/79/66800aadf48771f6b62f7eb014e352e5d06856655206165d775e675a02c9/exceptiongroup-1.3.1.tar.gz", hash = "sha256:8b412432c6055b0b7d14c310000ae93352ed6754f70fa8f7c34141f91c4e3219", size = 30371, upload-time = "2025-11-21T23:01:54.787Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -682,9 +647,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "python-dateutil" }
-]
+dependencies = [{ name = "python-dateutil" }]
 name = "ghp-import"
 sdist = { url = "https://files.pythonhosted.org/packages/d9/29/d40217cbe2f6b1359e00c6c307bb3fc876ba74068cbab3dde77f03ca0dc4/ghp-import-2.1.0.tar.gz", hash = "sha256:9c535c4c61193c2df8871222567d7fd7e5014d835f97dc7b7439069e2413d343", size = 10943, upload-time = "2022-05-02T15:47:16.11Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -694,9 +657,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "smmap" }
-]
+dependencies = [{ name = "smmap" }]
 name = "gitdb"
 sdist = { url = "https://files.pythonhosted.org/packages/72/94/63b0fc47eb32792c7ba1fe1b694daec9a63620db1e313033d18140c2320a/gitdb-4.0.12.tar.gz", hash = "sha256:5ef71f855d191a3326fcfbc0d5da835f26b13fbcba60c32c21091c349ffdb571", size = 394684, upload-time = "2025-01-02T07:20:46.413Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -706,9 +667,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "gitdb" }
-]
+dependencies = [{ name = "gitdb" }]
 name = "gitpython"
 sdist = { url = "https://files.pythonhosted.org/packages/33/f6/354ae6491228b5eb40e10d89c4d13c651fe1cf7556e35ebdded50cff57ce/gitpython-3.1.50.tar.gz", hash = "sha256:80da2d12504d52e1f998772dc5baf6e553f8d2fcfe1fcc226c9d9a2ee3372dcc", size = 219798, upload-time = "2026-05-06T04:01:26.571Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -718,9 +677,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "griffelib" }
-]
+dependencies = [{ name = "griffelib" }]
 name = "griffe-warnings-deprecated"
 sdist = { url = "https://files.pythonhosted.org/packages/da/9e/fc86f1e9270f143a395a601de81aa42a871722c34d4b3c7763658dc2e04d/griffe_warnings_deprecated-1.1.1.tar.gz", hash = "sha256:9261369bf2acb8b5d24a0dc7895cce788208513d4349031d4ea315b979b2e99f", size = 26262, upload-time = "2026-02-21T09:38:55.858Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -756,10 +713,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "certifi" },
-  { name = "h11" }
-]
+dependencies = [{ name = "certifi" }, { name = "h11" }]
 name = "httpcore"
 sdist = { url = "https://files.pythonhosted.org/packages/06/94/82699a10bca87a5556c9c59b5963f2d039dbd239f25bc2a63907a05a14cb/httpcore-1.0.9.tar.gz", hash = "sha256:6e34463af53fd2ab5d807f399a9b45ea31c3dfa2276f15a2c3f00afff6e176e8", size = 85484, upload-time = "2025-04-24T22:06:22.219Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -769,12 +723,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "anyio" },
-  { name = "certifi" },
-  { name = "httpcore" },
-  { name = "idna" }
-]
+dependencies = [{ name = "anyio" }, { name = "certifi" }, { name = "httpcore" }, { name = "idna" }]
 name = "httpx"
 sdist = { url = "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz", hash = "sha256:75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc", size = 141406, upload-time = "2024-12-06T15:37:23.222Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -820,9 +769,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "markupsafe" }
-]
+dependencies = [{ name = "markupsafe" }]
 name = "jinja2"
 sdist = { url = "https://files.pythonhosted.org/packages/df/bf/f7da0350254c0ed7c72f3e33cef02e048281fec7ecec5f032d4aac52226b/jinja2-3.1.6.tar.gz", hash = "sha256:0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d", size = 245115, upload-time = "2025-03-05T20:05:02.478Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -832,10 +779,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "editorconfig" },
-  { name = "six" }
-]
+dependencies = [{ name = "editorconfig" }, { name = "six" }]
 name = "jsbeautifier"
 sdist = { url = "https://files.pythonhosted.org/packages/ea/98/d6cadf4d5a1c03b2136837a435682418c29fdeb66be137128544cecc5b7a/jsbeautifier-1.15.4.tar.gz", hash = "sha256:5bb18d9efb9331d825735fbc5360ee8f1aac5e52780042803943aa7f854f7592", size = 75257, upload-time = "2025-02-27T17:53:53.252Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -866,9 +810,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "referencing" }
-]
+dependencies = [{ name = "referencing" }]
 name = "jsonschema-specifications"
 sdist = { url = "https://files.pythonhosted.org/packages/19/74/a633ee74eb36c44aa6d1095e7cc5569bebf04342ee146178e2d36600708b/jsonschema_specifications-2025.9.1.tar.gz", hash = "sha256:b540987f239e745613c7a9176f3edb72b832a4ac465cf02712288397832b5e8d", size = 32855, upload-time = "2025-09-08T01:34:59.186Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -887,9 +829,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "markdown" }
-]
+dependencies = [{ name = "markdown" }]
 name = "markdown-callouts"
 sdist = { url = "https://files.pythonhosted.org/packages/87/73/ae5aa379f6f7fea9d0bf4cba888f9a31d451d90f80033ae60ae3045770d5/markdown_callouts-0.4.0.tar.gz", hash = "sha256:7ed2c90486967058a73a547781121983839522d67041ae52c4979616f1b2b746", size = 9768, upload-time = "2024-01-22T23:18:18.513Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -899,9 +839,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "pymdown-extensions" }
-]
+dependencies = [{ name = "pymdown-extensions" }]
 name = "markdown-exec"
 sdist = { url = "https://files.pythonhosted.org/packages/96/73/1f20927d075c83c0e2bc814d3b8f9bd254d919069f78c5423224b4407944/markdown_exec-1.12.1.tar.gz", hash = "sha256:eee8ba0df99a5400092eeda80212ba3968f3cbbf3a33f86f1cd25161538e6534", size = 78105, upload-time = "2025-11-11T19:25:05.44Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -911,9 +849,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "mdurl" }
-]
+dependencies = [{ name = "mdurl" }]
 name = "markdown-it-py"
 sdist = { url = "https://files.pythonhosted.org/packages/38/71/3b932df36c1a044d397a1f92d1cf91ee0a503d91e470cbd670aa66b07ed0/markdown-it-py-3.0.0.tar.gz", hash = "sha256:e3f60a94fa066dc52ec76661e37c851cb232d92f9886b15cb560aaada2df8feb", size = 74596, upload-time = "2023-06-03T06:41:14.443Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -923,10 +859,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "beautifulsoup4" },
-  { name = "six" }
-]
+dependencies = [{ name = "beautifulsoup4" }, { name = "six" }]
 name = "markdownify"
 sdist = { url = "https://files.pythonhosted.org/packages/3f/bc/c8c8eea5335341306b0fa7e1cb33c5e1c8d24ef70ddd684da65f41c49c92/markdownify-1.2.2.tar.gz", hash = "sha256:b274f1b5943180b031b699b199cbaeb1e2ac938b75851849a31fd0c3d6603d09", size = 18816, upload-time = "2025-11-16T19:21:18.565Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1021,10 +954,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "markdown-it-py" },
-  { name = "tomli", marker = "python_full_version < '3.11'" }
-]
+dependencies = [{ name = "markdown-it-py" }, { name = "tomli", marker = "python_full_version < '3.11'" }]
 name = "mdformat"
 sdist = { url = "https://files.pythonhosted.org/packages/fc/eb/b5cbf2484411af039a3d4aeb53a5160fae25dd8c84af6a4243bc2f3fedb3/mdformat-0.7.22.tar.gz", hash = "sha256:eef84fa8f233d3162734683c2a8a6222227a229b9206872e6139658d99acb1ea", size = 34610, upload-time = "2025-01-30T18:00:51.418Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1034,10 +964,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "mdformat" },
-  { name = "wcwidth" }
-]
+dependencies = [{ name = "mdformat" }, { name = "wcwidth" }]
 name = "mdformat-tables"
 sdist = { url = "https://files.pythonhosted.org/packages/64/fc/995ba209096bdebdeb8893d507c7b32b7e07d9a9f2cdc2ec07529947794b/mdformat_tables-1.0.0.tar.gz", hash = "sha256:a57db1ac17c4a125da794ef45539904bb8a9592e80557d525e1f169c96daa2c8", size = 6106, upload-time = "2024-08-23T23:41:33.413Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1106,11 +1033,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "markdown" },
-  { name = "markupsafe" },
-  { name = "mkdocs" }
-]
+dependencies = [{ name = "markdown" }, { name = "markupsafe" }, { name = "mkdocs" }]
 name = "mkdocs-autorefs"
 sdist = { url = "https://files.pythonhosted.org/packages/52/c0/f641843de3f612a6b48253f39244165acff36657a91cc903633d456ae1ac/mkdocs_autorefs-1.4.4.tar.gz", hash = "sha256:d54a284f27a7346b9c38f1f852177940c222da508e66edc816a0fa55fc6da197", size = 56588, upload-time = "2026-02-10T15:23:55.105Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1129,9 +1052,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "mkdocs" }
-]
+dependencies = [{ name = "mkdocs" }]
 name = "mkdocs-coverage"
 sdist = { url = "https://files.pythonhosted.org/packages/ed/99/3dc73a10a97b3b2f1071051987e0653b0de16b284ab669e5060c819c2609/mkdocs_coverage-2.0.0.tar.gz", hash = "sha256:628568ae5364eec06581bd6d7d83a56f9682a57350e73f07c298d5e104c7f69a", size = 31167, upload-time = "2025-09-11T12:14:05.947Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1141,11 +1062,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "mergedeep" },
-  { name = "platformdirs" },
-  { name = "pyyaml" }
-]
+dependencies = [{ name = "mergedeep" }, { name = "platformdirs" }, { name = "pyyaml" }]
 name = "mkdocs-get-deps"
 sdist = { url = "https://files.pythonhosted.org/packages/ce/25/b3cccb187655b9393572bde9b09261d267c3bf2f2cdabe347673be5976a6/mkdocs_get_deps-0.2.2.tar.gz", hash = "sha256:8ee8d5f316cdbbb2834bc1df6e69c08fe769a83e040060de26d3c19fad3599a1", size = 11047, upload-time = "2026-03-10T02:46:33.632Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1233,12 +1150,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "csscompressor" },
-  { name = "htmlmin2" },
-  { name = "jsmin" },
-  { name = "mkdocs" }
-]
+dependencies = [{ name = "csscompressor" }, { name = "htmlmin2" }, { name = "jsmin" }, { name = "mkdocs" }]
 name = "mkdocs-minify-plugin"
 sdist = { url = "https://files.pythonhosted.org/packages/52/67/fe4b77e7a8ae7628392e28b14122588beaf6078b53eb91c7ed000fd158ac/mkdocs-minify-plugin-0.8.0.tar.gz", hash = "sha256:bc11b78b8120d79e817308e2b11539d790d21445eb63df831e393f76e52e753d", size = 8366, upload-time = "2024-01-29T16:11:32.982Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1248,10 +1160,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "mkdocs" },
-  { name = "properdocs" }
-]
+dependencies = [{ name = "mkdocs" }, { name = "properdocs" }]
 name = "mkdocs-redirects"
 sdist = { url = "https://files.pythonhosted.org/packages/73/25/49725f78ca5d3026b09973f7a2b3a8b179cc2e8c15e43d5a13bc79f6b274/mkdocs_redirects-1.2.3.tar.gz", hash = "sha256:5e980330999299729a2d6a125347d1af78023d68a23681a4de3053ce7dfe2e51", size = 7712, upload-time = "2026-03-28T13:57:41.766Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1261,10 +1170,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "mkdocs" },
-  { name = "properdocs" }
-]
+dependencies = [{ name = "mkdocs" }, { name = "properdocs" }]
 name = "mkdocs-section-index"
 sdist = { url = "https://files.pythonhosted.org/packages/f1/e2/64d0f3f054ca8efe61e706006ff5f0d49ad99620c62c2e04818573391c33/mkdocs_section_index-0.3.12.tar.gz", hash = "sha256:285635bf86c643b0fc7a343053d7a818049817bff4408f52b80c4367bd5e7268", size = 14946, upload-time = "2026-04-16T19:20:00.953Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1291,9 +1197,7 @@ wheels = [
 ]
 
 [package.optional-dependencies]
-python = [
-  { name = "mkdocstrings-python" }
-]
+python = [{ name = "mkdocstrings-python" }]
 
 [[package]]
 dependencies = [
@@ -1312,9 +1216,7 @@ wheels = [
 
 [[package]]
 name = "networkx"
-resolution-markers = [
-  "python_full_version < '3.11'"
-]
+resolution-markers = ["python_full_version < '3.11'"]
 sdist = { url = "https://files.pythonhosted.org/packages/fd/1d/06475e1cd5264c0b870ea2cc6fdb3e37177c1e565c43f56ff17a10e3937f/networkx-3.4.2.tar.gz", hash = "sha256:307c3669428c5362aab27c8a1260aa8f47c4e91d3891f48be0141738d8d053e1", size = 2151368, upload-time = "2024-10-21T12:39:38.695Z" }
 source = { registry = "https://pypi.org/simple" }
 version = "3.4.2"
@@ -1347,9 +1249,7 @@ wheels = [
 
 [[package]]
 name = "numpy"
-resolution-markers = [
-  "python_full_version < '3.11'"
-]
+resolution-markers = ["python_full_version < '3.11'"]
 sdist = { url = "https://files.pythonhosted.org/packages/76/21/7d2a95e4bba9dc13d043ee156a356c0a8f0c6309dff6b21b4d71a073b8a8/numpy-2.2.6.tar.gz", hash = "sha256:e29554e2bef54a90aa5cc07da6ce955accb83f21ab5de01a62c8478897b264fd", size = 20276440, upload-time = "2025-05-17T22:38:04.611Z" }
 source = { registry = "https://pypi.org/simple" }
 version = "2.2.6"
@@ -1556,9 +1456,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "wcwidth" }
-]
+dependencies = [{ name = "wcwidth" }]
 name = "prompt-toolkit"
 sdist = { url = "https://files.pythonhosted.org/packages/a1/96/06e01a7b38dce6fe1db213e061a4602dd6032a8a97ef6c1a862537732421/prompt_toolkit-3.0.52.tar.gz", hash = "sha256:28cde192929c8e7321de85de1ddbe736f1375148b02f2e17edd840042b1be855", size = 434198, upload-time = "2025-08-27T15:24:02.057Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1615,9 +1513,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "typing-extensions" }
-]
+dependencies = [{ name = "typing-extensions" }]
 name = "pydantic-core"
 sdist = { url = "https://files.pythonhosted.org/packages/9d/56/921726b776ace8d8f5db44c4ef961006580d91dc52b803c489fafd1aa249/pydantic_core-2.46.4.tar.gz", hash = "sha256:62f875393d7f270851f20523dd2e29f082bcc82292d66db2b64ea71f64b6e1c1", size = 471464, upload-time = "2026-05-06T13:37:06.98Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1731,11 +1627,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "pydantic" },
-  { name = "python-dotenv" },
-  { name = "typing-inspection" }
-]
+dependencies = [{ name = "pydantic" }, { name = "python-dotenv" }, { name = "typing-inspection" }]
 name = "pydantic-settings"
 sdist = { url = "https://files.pythonhosted.org/packages/07/60/1d1e59c9c90d54591469ada7d268251f71c24bdb765f1a8a832cee8c6653/pydantic_settings-2.14.1.tar.gz", hash = "sha256:e874d3bec7e787b0c9958277956ed9b4dd5de6a80e162188fdaff7c5e26fd5fa", size = 235551, upload-time = "2026-05-08T13:40:06.542Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1754,10 +1646,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "markdown" },
-  { name = "pyyaml" }
-]
+dependencies = [{ name = "markdown" }, { name = "pyyaml" }]
 name = "pymdown-extensions"
 sdist = { url = "https://files.pythonhosted.org/packages/9e/26/d1015444da4d952a1ca487a236b522eb979766f0295a0bd0c5fc089989a9/pymdown_extensions-10.21.3.tar.gz", hash = "sha256:72cfcf55f07aea0d4af2c4f11dd4e52466ddfb1bb819673146398e0bd3a77354", size = 854140, upload-time = "2026-05-13T12:57:32.267Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1794,11 +1683,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "coverage", extra = ["toml"] },
-  { name = "pluggy" },
-  { name = "pytest" }
-]
+dependencies = [{ name = "coverage", extra = ["toml"] }, { name = "pluggy" }, { name = "pytest" }]
 name = "pytest-cov"
 sdist = { url = "https://files.pythonhosted.org/packages/b1/51/a849f96e117386044471c8ec2bd6cfebacda285da9525c9106aeb28da671/pytest_cov-7.1.0.tar.gz", hash = "sha256:30674f2b5f6351aa09702a9c8c364f6a01c27aae0c1366ae8016160d1efc56b2", size = 55592, upload-time = "2026-03-21T20:11:16.284Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1808,9 +1693,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "six" }
-]
+dependencies = [{ name = "six" }]
 name = "python-dateutil"
 sdist = { url = "https://files.pythonhosted.org/packages/66/c0/0c8b6ad9f17a802ee498c46e004a0eb49bc148f2fd230864601a86dcf6db/python-dateutil-2.9.0.post0.tar.gz", hash = "sha256:37dd54208da7e1cd875388217d5e00ebd4179249f90fb72437e91a35459a0ad3", size = 342432, upload-time = "2024-03-01T18:36:20.211Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1820,10 +1703,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "filelock" },
-  { name = "platformdirs" }
-]
+dependencies = [{ name = "filelock" }, { name = "platformdirs" }]
 name = "python-discovery"
 sdist = { url = "https://files.pythonhosted.org/packages/48/60/e88788207d81e46362cfbef0d4aaf4c0f49efc3c12d4c3fa3f542c34ebec/python_discovery-1.3.1.tar.gz", hash = "sha256:62f6db28064c9613e7ca76cb3f00c38c839a07c31c00dfe7ed0986493d2150a6", size = 68011, upload-time = "2026-05-12T20:53:36.336Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1842,9 +1722,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "clr-loader" }
-]
+dependencies = [{ name = "clr-loader" }]
 name = "pythonnet"
 sdist = { url = "https://files.pythonhosted.org/packages/05/57/da1992e44663b71365c6e842c8d7fa453d4ec45fb99a68cfee5b7e944d3c/pythonnet-3.1.0.tar.gz", hash = "sha256:7b34c382905d10a371509ffafd64cae0416305c28817738a9cd138336f4e9991", size = 250599, upload-time = "2026-05-23T20:30:21.578Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1919,9 +1797,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "pyyaml" }
-]
+dependencies = [{ name = "pyyaml" }]
 name = "pyyaml-env-tag"
 sdist = { url = "https://files.pythonhosted.org/packages/eb/2e/79c822141bfd05a853236b504869ebc6b70159afc570e1d5a20641782eaa/pyyaml_env_tag-1.1.tar.gz", hash = "sha256:2eb38b75a2d21ee0475d6d97ec19c63287a7e140231e4214969d0eac923cd7ff", size = 5737, upload-time = "2025-05-13T15:24:01.64Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1931,9 +1807,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "prompt-toolkit" }
-]
+dependencies = [{ name = "prompt-toolkit" }]
 name = "questionary"
 sdist = { url = "https://files.pythonhosted.org/packages/f6/45/eafb0bba0f9988f6a2520f9ca2df2c82ddfa8d67c95d6625452e97b204a5/questionary-2.1.1.tar.gz", hash = "sha256:3d7e980292bb0107abaa79c68dd3eee3c561b83a0f89ae482860b181c8bd412d", size = 25845, upload-time = "2025-08-28T19:00:20.851Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1957,12 +1831,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "certifi" },
-  { name = "charset-normalizer" },
-  { name = "idna" },
-  { name = "urllib3" }
-]
+dependencies = [{ name = "certifi" }, { name = "charset-normalizer" }, { name = "idna" }, { name = "urllib3" }]
 name = "requests"
 sdist = { url = "https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz", hash = "sha256:f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed", size = 142856, upload-time = "2026-05-14T19:25:27.735Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -1972,10 +1841,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "markdown-it-py" },
-  { name = "pygments" }
-]
+dependencies = [{ name = "markdown-it-py" }, { name = "pygments" }]
 name = "rich"
 sdist = { url = "https://files.pythonhosted.org/packages/c0/8f/0722ca900cc807c13a6a0c696dacf35430f72e0ec571c4275d2371fca3e9/rich-15.0.0.tar.gz", hash = "sha256:edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36", size = 230680, upload-time = "2026-04-12T08:24:00.75Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -2142,9 +2008,7 @@ dependencies = [
   { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" }
 ]
 name = "scipy"
-resolution-markers = [
-  "python_full_version < '3.11'"
-]
+resolution-markers = ["python_full_version < '3.11'"]
 sdist = { url = "https://files.pythonhosted.org/packages/0f/37/6964b830433e654ec7485e45a00fc9a27cf868d622838f6b6d9c5ec0d532/scipy-1.15.3.tar.gz", hash = "sha256:eae3cf522bc7df64b42cad3925c876e1b0b6c35c1337c93e12c0f366f55b0eaf", size = 59419214, upload-time = "2025-05-08T16:13:05.955Z" }
 source = { registry = "https://pypi.org/simple" }
 version = "1.15.3"
@@ -2458,9 +2322,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "typing-extensions" }
-]
+dependencies = [{ name = "typing-extensions" }]
 name = "typing-inspection"
 sdist = { url = "https://files.pythonhosted.org/packages/55/e3/70399cb7dd41c10ac53367ae42139cf4b1ca5f36bb3dc6c9d33acdb43655/typing_inspection-0.4.2.tar.gz", hash = "sha256:ba561c48a67c5958007083d386c3295464928b01faa735ab8547c5692e87f464", size = 75949, upload-time = "2025-10-01T02:14:41.687Z" }
 source = { registry = "https://pypi.org/simple" }
@@ -2545,9 +2407,7 @@ wheels = [
 ]
 
 [[package]]
-dependencies = [
-  { name = "bracex" }
-]
+dependencies = [{ name = "bracex" }]
 name = "wcmatch"
 sdist = { url = "https://files.pythonhosted.org/packages/79/3e/c0bdc27cf06f4e47680bd5803a07cb3dfd17de84cde92dd217dcb9e05253/wcmatch-10.1.tar.gz", hash = "sha256:f11f94208c8c8484a16f4f48638a85d771d9513f4ab3f37595978801cb9465af", size = 117421, upload-time = "2025-06-22T19:14:02.49Z" }
 source = { registry = "https://pypi.org/simple" }
