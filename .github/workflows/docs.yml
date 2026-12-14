@@ -24,7 +24,7 @@ jobs:
           python-version: '3.14'
 
       - name: Setup uv
-        uses: astral-sh/setup-uv@v9.0.0
+        uses: astral-sh/setup-uv@v10.4.2
 
       # Needed as the Compas action doesn't support uv
       - name: Install dependencies globally
