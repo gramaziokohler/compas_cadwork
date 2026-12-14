@@ -17,7 +17,7 @@ classifiers = [
   "Topic :: Scientific/Engineering",
 ]
 dependencies = [
-  "compas>=2",
+  "compas>=2,<4",
   "typing-extensions>=4.15.0",
 ]
 description = "COMPAS package for integrating with cadwork."

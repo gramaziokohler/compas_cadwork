@@ -44,13 +44,13 @@ def test_raises_on_invalid_parameters_for_polygonal_beam() -> None:
         _ = Beam.polygonal(
             frame=Frame(Point(0, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1)),
             length=-200.0,
-            section=Polygon([(0, 0), (200, 0), (100, 173.2)]),
+            section=Polygon([(0, 0, 0), (200, 0, 0), (100, 173.2, 0)]),
         )
     with pytest.raises(ValueError, match=r"The Z coordinate of all polygon points defining the section must be zero"):
         _ = Beam.polygonal(
             frame=Frame(Point(0, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1)),
             length=20.0,
-            section=Polygon([(0, 0), (200, 0, -123), (100, 173.2)]),
+            section=Polygon([(0, 0, 0), (200, 0, -123), (100, 173.2, 0)]),
         )
 
 
@@ -60,7 +60,7 @@ def test_creates_polygonal_beam(cadwork) -> None:
     beam = Beam.polygonal(
         frame=Frame(Point(0, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1)),
         length=500.0,
-        section=Polygon([(0, 0), (200, 0), (100, 173.2)]),
+        section=Polygon([(0, 0, 0), (200, 0, 0), (100, 173.2, 0)]),
     )
     assert beam.id == 1122
     cadwork.ec.create_polygon_beam.assert_called_once_with(
@@ -81,7 +81,7 @@ def test_creates_polygonal_beam(cadwork) -> None:
     beam = Beam.polygonal(
         frame=Frame(Point(0, 0, 0), Vector(1, 0, 0), Vector(0, 0, 1)),
         length=3000.0,
-        section=Polygon([(0, 0), (300, 0), (150, 259.8)]),
+        section=Polygon([(0, 0, 0), (300, 0, 0), (150, 259.8, 0)]),
     )
     assert beam.id == 1121
     cadwork.ec.create_polygon_beam.assert_called_with(
