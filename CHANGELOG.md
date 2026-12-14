@@ -9,9 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added compatibility with COMPAS 3 (#98).
+
 ### Changed
 
 ### Removed
+
+- Removed `compas_cadwork.scene` module (#98).
 
 ## [1.0.3] 2026-12-08
 
