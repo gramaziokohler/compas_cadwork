@@ -17,14 +17,14 @@ jobs:
       matrix:
         compas-version: [2, 3]
     steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
       - name: Setup uv
-        uses: compas-dev/compas-actions.build@v5
+        uses: compas-dev/compas-actions/setup-python@v2
         with:
-          python: 3.14
-          management_tool: uv
-          invoke_lint: false
-          check_import: false
-          invoke_test: false
+          python-version: '3.14'
+          management-tool: uv
 
       - name: Downgrade to COMPAS 2
         if: "matrix.compas-version == 2"

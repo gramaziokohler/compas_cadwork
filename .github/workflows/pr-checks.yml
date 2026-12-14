@@ -10,17 +10,11 @@ jobs:
   changelog:
     runs-on: ubuntu-slim
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
       - name: Check changelog
-        uses: Zomzog/changelog-checker@v1.3.0
+        uses: compas-dev/compas-actions/pr-checks@v2
         with:
-          checkNotification: Simple
-          fileName: CHANGELOG.md
-          noChangelogLabel: 'O: Skip changelog'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          changelog-path: CHANGELOG.md
+          skip-label: 'O: Skip changelog'
 
   do-not-merge:
     runs-on: ubuntu-slim
