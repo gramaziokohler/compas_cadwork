@@ -18,7 +18,7 @@ def create_hexagon_outline(radius: float) -> Polygon:
         angle = i * (2 * pi / 6)
         x = radius * cos(angle)
         y = radius * sin(angle)
-        points.append(Point(x, y))
+        points.append(Point(x, y, 0))
     return Polygon(points)
 
 

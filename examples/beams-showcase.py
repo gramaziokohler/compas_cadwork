@@ -27,7 +27,7 @@ def create_hexagon_section(radius: float) -> Polygon:
         angle = i * (2 * pi / 6)
         x = radius * cos(angle)
         y = radius * sin(angle)
-        points.append(Point(x, y))
+        points.append(Point(x, y, 0))
     return Polygon(points)
 
 
@@ -55,7 +55,7 @@ with Transaction():
         print(rectangular, rectangular.frame)
 
         # Triangular beam
-        triangle_section = Polygon([(0, 0), (300, 0), (150, 259.8)])
+        triangle_section = Polygon([(0, 0, 0), (300, 0, 0), (150, 259.8, 0)])
         triangular = Beam.polygonal(
             frame=frame_with_point(frame, Point(0, 0, 5000)),
             length=4000,
