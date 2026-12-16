@@ -5,7 +5,6 @@ from compas.geometry import Plane
 from compas.geometry import Point
 from compas.geometry import Sphere
 from compas.geometry import Vector
-from compas.geometry import cross_vectors
 from compas.geometry import is_point_infrontof_plane
 
 from compas_cadwork import Transaction
@@ -21,7 +20,11 @@ BEAM_HEIGHT = 140
 
 # Create a parametric sphere that will be discretized into a mesh
 sphere = Sphere.from_point_and_radius(SPHERE_CENTER, SPHERE_RADIUS)
-mesh = Mesh.from_shape(sphere, u=MESH_RESOLUTION, v=MESH_RESOLUTION)
+if hasattr(sphere, "to_polygonal_surface"):  # For COMPAS 3
+    surface = sphere.to_polygonal_surface(nu=MESH_RESOLUTION, nv=MESH_RESOLUTION)  # type: ignore[unused-ignore]
+    mesh = Mesh.from_vertices_and_faces(surface.vertices, surface.faces)
+else:  # For COMPAS 2
+    mesh = Mesh.from_shape(sphere, u=MESH_RESOLUTION, v=MESH_RESOLUTION)  # type: ignore[unused-ignore]
 
 # Create a plane that will be used to filter the top half of the sphere
 plane = Plane.worldXY()
@@ -36,18 +39,18 @@ for edge in mesh.edges():
     line = Line(start, end)
 
     # We just want the top half of the sphere
-    if not is_point_infrontof_plane(line.midpoint, plane):
+    if not is_point_infrontof_plane(list(line.midpoint), (list(plane.point), list(plane.normal))):
         continue
 
     z_vector = mesh.vertex_normal(v1)
-    lines_and_normals.append((line, Vector(*z_vector)))
+    lines_and_normals.append((line, z_vector))
 
 # Create beams from the lines and normals and add them to the list
 tx = Transaction()
 with tx:
     for line, z_vector in lines_and_normals:
         xaxis = line.direction
-        yaxis = Vector(*cross_vectors(z_vector, xaxis))
+        yaxis = z_vector.cross(xaxis)
         frame = Frame(line.start, xaxis, yaxis)
         Beam.rectangular(frame, line.length, BEAM_WIDTH, BEAM_HEIGHT)
 

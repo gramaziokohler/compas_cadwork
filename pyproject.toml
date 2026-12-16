@@ -17,8 +17,7 @@ classifiers = [
   "Topic :: Scientific/Engineering",
 ]
 dependencies = [
-  "compas>=2",
-  "compas_timber",
+  "compas>=2,<4",
   "typing-extensions>=4.15.0",
 ]
 description = "COMPAS package for integrating with cadwork."
@@ -89,7 +88,7 @@ warn_unused_ignores = true
 [[tool.mypy.overrides]]
 disallow_untyped_calls = false
 ignore_missing_imports = true
-module = ["compas.*", "compas_timber.*"]
+module = ["compas.*"]
 
 [tool.pytest.ini_options]
 addopts = [

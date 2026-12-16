@@ -10,7 +10,7 @@ def test_creates_polygonal_wall(cadwork) -> None:
     cadwork.ec.create_polygon_panel.return_value = 1122
     Wall.polygonal(
         frame=Frame(Point(0, 0, 0), Vector(1, 0, 0), Vector(0, 0, 1)),
-        outline=Polygon([(0, 0), (300, 0), (150, 259.8)]),
+        outline=Polygon([(0, 0, 0), (300, 0, 0), (150, 259.8, 0)]),
         thickness=100.0,
     )
     cadwork.ac.set_framed_wall.assert_called_once_with([1122])

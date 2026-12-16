@@ -11,13 +11,13 @@ def test_raises_on_invalid_parameters_for_polygonal_panel() -> None:
     with pytest.raises(ValueError, match=r"The Z coordinate of all polygon points defining the outline must be zero"):
         _ = Panel.polygonal(
             frame=Frame(Point(0, 0, 0), Vector(1, 0, 0), Vector(0, 0, 1)),
-            outline=Polygon([(0, 0), (200, 0, -123), (100, 173.2)]),
+            outline=Polygon([(0, 0, 0), (200, 0, -123), (100, 173.2, 0)]),
             thickness=20.0,
         )
     with pytest.raises(ValueError, match=r"The element thickness must be positive"):
         _ = Panel.polygonal(
             frame=Frame(Point(0, 0, 0), Vector(1, 0, 0), Vector(0, 0, 1)),
-            outline=Polygon([(0, 0), (200, 0), (100, 173.2)]),
+            outline=Polygon([(0, 0, 0), (200, 0, 0), (100, 173.2, 0)]),
             thickness=-200.0,
         )
 
@@ -27,7 +27,7 @@ def test_creates_polygonal_panel(cadwork) -> None:
     cadwork.ec.create_polygon_panel.return_value = 1122
     panel = Panel.polygonal(
         frame=Frame(Point(0, 0, 0), Vector(1, 0, 0), Vector(0, 0, 1)),
-        outline=Polygon([(0, 0), (300, 0), (150, 259.8)]),
+        outline=Polygon([(0, 0, 0), (300, 0, 0), (150, 259.8, 0)]),
         thickness=100.0,
     )
     assert panel.id == 1122
@@ -49,7 +49,7 @@ def test_creates_polygonal_panel(cadwork) -> None:
     cadwork.ec.create_polygon_panel.return_value = 1121
     panel = Panel.polygonal(
         frame=Frame(Point(0, 0, 0), Vector(1, 0, 0), Vector(0, 0, 1)),
-        outline=Polygon([(0, 0), (200, 0), (100, 173.2)]),
+        outline=Polygon([(0, 0, 0), (200, 0, 0), (100, 173.2, 0)]),
         thickness=250.0,
     )
     assert panel.id == 1121
