@@ -4,6 +4,7 @@ from compas.geometry import Frame
 from compas.geometry import Vector
 from typing_extensions import Self
 
+from compas_cadwork.conversions.primitives import point_to_cadwork
 from compas_cadwork.conversions.primitives import point_to_compas
 from compas_cadwork.conversions.primitives import vector_to_cadwork
 from compas_cadwork.conversions.primitives import vector_to_compas
@@ -23,6 +24,25 @@ class OrientedElement(Element[T]):
         x_axis = vector_to_compas(gc.get_xl(self.id))
         y_axis = vector_to_compas(gc.get_yl(self.id))
         return Frame(p1, x_axis, y_axis)
+
+    @frame.setter
+    def frame(self, value: Frame) -> None:
+        old_p1 = gc.get_p1(self.id)
+        old_x_axis = gc.get_xl(self.id)
+        old_y_axis = gc.get_yl(self.id)
+        new_p1 = point_to_cadwork(value.point)
+        new_x_axis = vector_to_cadwork(value.xaxis)
+        new_y_axis = vector_to_cadwork(value.yaxis)
+        ec.apply_transformation_coordinate(
+            [self.id],
+            old_p1,
+            old_x_axis,
+            old_y_axis,
+            new_p1,
+            new_x_axis,
+            new_y_axis,
+        )
+        notify_element_modification(self.id)
 
     def translate(self, vector: Vector) -> None:
         """Translate element by the given vector.
